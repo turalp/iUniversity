@@ -28,6 +28,20 @@ dotnet run --project src/iUniversity.Api                       # http://localhos
 dotnet run --project src/iUniversity.Api --launch-profile https # https://localhost:7064
 ```
 
+## Docker
+
+`docker-compose.yml` (project name `iuniversity`) runs the API plus SQL Server, Redis and Keycloak on Linux containers, all on the `iuniversity-backend` bridge network. Secrets and host ports come from `.env` (git-ignored; copy `.env.example`).
+
+```bash
+docker compose up -d --build        # API http://localhost:5056, Keycloak http://localhost:8180
+docker compose down                 # add -v to wipe the mssql/redis/keycloak volumes
+```
+
+- API image: `src/iUniversity.Api/Dockerfile`, built with the **repo root** as context (so future `src/` project references resolve). Listens on 8080 inside the container.
+- Config reaches the API as env vars: `ConnectionStrings__Database`, `ConnectionStrings__Redis`, `Keycloak__Authority`, `Keycloak__MetadataAddress`. Inside the network use service names (`mssql`, `redis`, `keycloak:8080`), not localhost.
+- Keycloak runs `start-dev` (embedded H2 in a volume). `KC_HOSTNAME` is the host URL so token issuer = `http://localhost:8180/realms/<realm>`, while `KC_HOSTNAME_BACKCHANNEL_DYNAMIC` lets the API fetch metadata via `keycloak:8080`. Realm JSON exports in `docker/keycloak/import/` are imported on startup.
+- The API waits for healthy `mssql`, `redis` and `keycloak` before starting.
+
 ## Git
 
 Work happens on `develop`; `master` is the main/PR target branch.
