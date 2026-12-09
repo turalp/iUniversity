@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/iUniversity.Api/iUniversity.Api.csproj"/>
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/iUniversity.Common.Tests/iUniversity.Common.Tests.csproj"/>
+  </Folder>
+</Solution>
