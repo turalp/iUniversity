@@ -42,6 +42,10 @@ docker compose down                 # add -v to wipe the mssql/redis/keycloak vo
 - Keycloak runs `start-dev` (embedded H2 in a volume). `KC_HOSTNAME` is the host URL so token issuer = `http://localhost:8180/realms/<realm>`, while `KC_HOSTNAME_BACKCHANNEL_DYNAMIC` lets the API fetch metadata via `keycloak:8080`. Realm JSON exports in `docker/keycloak/import/` are imported on startup.
 - The API waits for healthy `mssql`, `redis` and `keycloak` before starting.
 
+## CI
+
+GitHub Actions, `.github/workflows/ci.yml` (push/PR to `master` and `develop`): a single job with a **Build** step (restore + `dotnet build -c Release -warnaserror`, so warnings fail CI) and a **Unit tests** step (`dotnet test --no-build` with TRX + coverlet coverage, uploaded as the `test-results` artifact). Test projects are picked up only if they're in `iUniversity.slnx`.
+
 ## Git
 
 Work happens on `develop`; `master` is the main/PR target branch.

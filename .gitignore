@@ -29,3 +29,4 @@ packages/
 
 # Docker
 .env
+TestResults/
