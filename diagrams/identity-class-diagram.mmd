@@ -1,0 +1,27 @@
+---
+id: d59a2c12-ce42-47e0-a3eb-ce8567f9cf12
+---
+classDiagram
+    class User {
+      +guid UserId
+      +guid ExternalId
+      +PersonalDetails PersonalDetails
+      +ContactDetails ContactDetails
+      +Audit Audit
+    }
+    class PersonalDetails {
+      +string FirstName
+      +string LastName
+      +DateTime DateOfBirth
+    }
+    class ContactDetails {
+      +string Email
+      +string PhoneNumber
+    }
+    class Audit {
+      +DateTimeOffset CreatedAt
+      +DateTimeOffset UpdatedAt
+    }
+    PersonalDetails "1" *-- "1" User : contains
+    ContactDetails "1" *-- "1" User : contains
+    Audit "1" *-- "1" User : contains
